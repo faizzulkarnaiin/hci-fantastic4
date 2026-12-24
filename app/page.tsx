@@ -2399,7 +2399,7 @@ export default function Home() {
                 font: "italic 500 26px var(--serif), serif",
               }}
             >
-              Concept scores (proposed, AI-assisted)
+              Concept scores 
             </h3>
             <div style={{ overflowX: "auto" }}>
               <table
