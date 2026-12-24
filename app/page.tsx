@@ -12,6 +12,62 @@ const serif = Newsreader({
   variable: "--serif",
 });
 
+const bar = "Home · Favorite · Profile";
+const wireframes = [
+  [
+    "W1: Home",
+    "Location · Notification",
+    "Search bar",
+    "[Restaurant near you]|60",
+    "[Healthiest near you]|60",
+    "[Cheapest near you]|60",
+    bar,
+  ],
+  [
+    "W2: Food detail",
+    "← Back",
+    "[Food image]|90",
+    "Food name · Health label",
+    "Carbs · Protein · Calories",
+    "Nutrition list|70",
+    "Navigation button",
+    bar,
+  ],
+  [
+    "W3: Search",
+    "Search bar ✕",
+    "Recent searches ✕ ✕ ✕|80",
+    "[Keyboard]|100",
+    bar,
+  ],
+  [
+    "W4: Favorite",
+    "Search bar",
+    "[Image] Name, price ♡|70",
+    "[Image] Name, price ♡|70",
+    "[Image] Name, price ♡|70",
+    bar,
+  ],
+  [
+    "W5: Map",
+    "Search restaurant · Locate",
+    "[Map with restaurant pins]|150",
+    "Time · Direction · Distance ✕",
+    "[Image] Restaurant info|48",
+    bar,
+  ],
+  [
+    "W6: Profile",
+    "← My profile",
+    "[Photo]|60",
+    "Full name",
+    "Date of birth",
+    "Email",
+    "Phone number",
+    bar,
+  ],
+];
+
 export default function Home() {
   return (
     <main
@@ -20,6 +76,7 @@ export default function Home() {
         font: "17px/1.6 var(--sans), sans-serif",
         background: "#F4F1E8",
         color: "#1a1a1a",
+        overflowWrap: "break-word",
       }}
     >
       <nav
@@ -42,7 +99,7 @@ export default function Home() {
           style={{
             background: "#F4F1E8",
             color: "#1a1a1a",
-            padding: "72px 24px",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
           }}
         >
           <div
@@ -60,7 +117,7 @@ export default function Home() {
             <h1
               style={{
                 margin: "0",
-                font: "italic 500 56px/1.15 var(--serif), serif",
+                font: "italic 500 clamp(32px, 8vw, 56px)/1.15 var(--serif), serif",
                 maxWidth: "820px",
               }}
             >
@@ -77,7 +134,7 @@ export default function Home() {
           style={{
             background: "#163828",
             color: "#F4F1E8",
-            padding: "72px 24px",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
           }}
         >
           <div
@@ -89,7 +146,12 @@ export default function Home() {
               gap: "32px",
             }}
           >
-            <h2 style={{ margin: "0", font: "500 40px var(--serif), serif" }}>
+            <h2
+              style={{
+                margin: "0",
+                font: "500 clamp(28px, 6vw, 40px)/1.25 var(--serif), serif",
+              }}
+            >
               Phase 1: Empathize and define
             </h2>
             <p style={{ margin: "0", maxWidth: "720px" }}>
@@ -1073,7 +1135,7 @@ export default function Home() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1090,7 +1152,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1109,7 +1171,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1301,7 +1363,7 @@ export default function Home() {
           style={{
             background: "#F4F1E8",
             color: "#1a1a1a",
-            padding: "72px 24px",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
           }}
         >
           <div
@@ -1313,7 +1375,12 @@ export default function Home() {
               gap: "32px",
             }}
           >
-            <h2 style={{ margin: "0", font: "500 40px var(--serif), serif" }}>
+            <h2
+              style={{
+                margin: "0",
+                font: "500 clamp(28px, 6vw, 40px)/1.25 var(--serif), serif",
+              }}
+            >
               Phase 2: Ideate and select
             </h2>
             <h3
@@ -1327,7 +1394,7 @@ export default function Home() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1344,7 +1411,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1361,7 +1428,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1378,7 +1445,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -1621,7 +1688,9 @@ export default function Home() {
                 alignItems: "flex-start",
               }}
             >
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_list.png"
                   alt="Restaurant list"
@@ -1631,7 +1700,9 @@ export default function Home() {
                   Restaurant list
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_search.png"
                   alt="Search"
@@ -1639,7 +1710,9 @@ export default function Home() {
                 />
                 <figcaption style={{ fontSize: "14px" }}>Search</figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_home.png"
                   alt="Home cards (selected)"
@@ -1649,7 +1722,9 @@ export default function Home() {
                   Home cards (selected)
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_filter.png"
                   alt="Filters"
@@ -1657,7 +1732,9 @@ export default function Home() {
                 />
                 <figcaption style={{ fontSize: "14px" }}>Filters</figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_detail.png"
                   alt="Food detail (selected)"
@@ -1667,7 +1744,9 @@ export default function Home() {
                   Food detail (selected)
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_nav.png"
                   alt="Navigation"
@@ -1675,7 +1754,9 @@ export default function Home() {
                 />
                 <figcaption style={{ fontSize: "14px" }}>Navigation</figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
+              <figure
+                style={{ margin: "0", width: "min(180px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/c_profile.png"
                   alt="Profile"
@@ -1693,7 +1774,7 @@ export default function Home() {
               Original sketches and AI-refined versions
             </h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
-              <div style={{ flex: "1 1 440px" }}>
+              <div style={{ flex: "1 1 min(440px, 100%)", minWidth: 0 }}>
                 <p style={{ margin: "0 0 8px", fontWeight: "700" }}>Home</p>
                 <div
                   style={{
@@ -1702,7 +1783,14 @@ export default function Home() {
                     alignItems: "flex-start",
                   }}
                 >
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <img
                       src="/images/c_home.png"
                       alt="Original Home sketch"
@@ -1712,7 +1800,14 @@ export default function Home() {
                       Original sketch
                     </figcaption>
                   </figure>
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <div
                       style={{
                         border: "2px solid #163828",
@@ -1784,7 +1879,7 @@ export default function Home() {
                   </figure>
                 </div>
               </div>
-              <div style={{ flex: "1 1 440px" }}>
+              <div style={{ flex: "1 1 min(440px, 100%)", minWidth: 0 }}>
                 <p style={{ margin: "0 0 8px", fontWeight: "700" }}>
                   Food detail
                 </p>
@@ -1795,7 +1890,14 @@ export default function Home() {
                     alignItems: "flex-start",
                   }}
                 >
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <img
                       src="/images/c_detail.png"
                       alt="Original Food detail sketch"
@@ -1805,7 +1907,14 @@ export default function Home() {
                       Original sketch
                     </figcaption>
                   </figure>
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <div
                       style={{
                         border: "2px solid #163828",
@@ -1897,7 +2006,7 @@ export default function Home() {
                   </figure>
                 </div>
               </div>
-              <div style={{ flex: "1 1 440px" }}>
+              <div style={{ flex: "1 1 min(440px, 100%)", minWidth: 0 }}>
                 <p style={{ margin: "0 0 8px", fontWeight: "700" }}>Search</p>
                 <div
                   style={{
@@ -1906,7 +2015,14 @@ export default function Home() {
                     alignItems: "flex-start",
                   }}
                 >
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <img
                       src="/images/c_search.png"
                       alt="Original Search sketch"
@@ -1916,7 +2032,14 @@ export default function Home() {
                       Original sketch
                     </figcaption>
                   </figure>
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <div
                       style={{
                         border: "2px solid #163828",
@@ -1988,7 +2111,7 @@ export default function Home() {
                   </figure>
                 </div>
               </div>
-              <div style={{ flex: "1 1 440px" }}>
+              <div style={{ flex: "1 1 min(440px, 100%)", minWidth: 0 }}>
                 <p style={{ margin: "0 0 8px", fontWeight: "700" }}>
                   Navigation
                 </p>
@@ -1999,7 +2122,14 @@ export default function Home() {
                     alignItems: "flex-start",
                   }}
                 >
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <img
                       src="/images/c_nav.png"
                       alt="Original Navigation sketch"
@@ -2009,7 +2139,14 @@ export default function Home() {
                       Original sketch
                     </figcaption>
                   </figure>
-                  <figure style={{ margin: "0", width: "200px" }}>
+                  <figure
+                    style={{
+                      margin: "0",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "200px",
+                    }}
+                  >
                     <div
                       style={{
                         border: "2px solid #163828",
@@ -2539,7 +2676,7 @@ export default function Home() {
           style={{
             background: "#F4F1E8",
             color: "#1a1a1a",
-            padding: "72px 24px",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
           }}
         >
           <div
@@ -2551,7 +2688,12 @@ export default function Home() {
               gap: "32px",
             }}
           >
-            <h2 style={{ margin: "0", font: "500 40px var(--serif), serif" }}>
+            <h2
+              style={{
+                margin: "0",
+                font: "500 clamp(28px, 6vw, 40px)/1.25 var(--serif), serif",
+              }}
+            >
               Phase 2: Design and prototype
             </h2>
             <h3
@@ -2579,7 +2721,7 @@ export default function Home() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -2596,7 +2738,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -2615,7 +2757,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -2632,7 +2774,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -2806,44 +2948,52 @@ export default function Home() {
             >
               Wireframes
             </h3>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "24px",
-                alignItems: "flex-start",
-              }}
-            >
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
-                <img
-                  src="/images/sketch1.png"
-                  alt="W1: Home list"
-                  style={{ width: "100%" }}
-                />
-                <figcaption style={{ fontSize: "14px" }}>
-                  W1: Home list
-                </figcaption>
-              </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "180px" }}>
-                <img
-                  src="/images/sketch2.png"
-                  alt="W2: Food Detail"
-                  style={{ width: "100%" }}
-                />
-                <figcaption style={{ fontSize: "14px" }}>
-                  W2: Food Detail
-                </figcaption>
-              </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "640px" }}>
-                <img
-                  src="/images/lofi.png"
-                  alt="W3 Search, W4 Favorite, W5 Map, W6 Profile"
-                  style={{ width: "100%" }}
-                />
-                <figcaption style={{ fontSize: "14px" }}>
-                  W3 Search, W4 Favorite, W5 Map, W6 Profile
-                </figcaption>
-              </figure>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
+              {wireframes.map(([title, ...blocks]) => (
+                <figure
+                  key={title}
+                  style={{ margin: 0, width: "min(200px, calc(50% - 12px))" }}
+                >
+                  <div
+                    style={{
+                      border: "2px solid #555",
+                      borderRadius: "20px",
+                      padding: "10px",
+                      height: "100%",
+                      minHeight: "340px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                      background: "#fff",
+                      color: "#333",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    {blocks.map((block, i) => {
+                      const [label, height] = block.split("|");
+                      return (
+                        <div
+                          key={i}
+                          style={{
+                            border: "1px solid #888",
+                            borderRadius: "6px",
+                            background: label.startsWith("[") ? "#ddd" : "#fff",
+                            minHeight: `${height ?? 28}px`,
+                            padding: "4px 8px",
+                            fontSize: "11px",
+                            marginTop: i === blocks.length - 1 ? "auto" : 0,
+                          }}
+                        >
+                          {label}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <figcaption style={{ fontSize: "14px", marginTop: "4px" }}>
+                    {title}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
             <p style={{ margin: "0", maxWidth: "720px" }}>
               Hierarchy: search first, then the largest image, name and key
@@ -3106,7 +3256,9 @@ export default function Home() {
                 alignItems: "flex-start",
               }}
             >
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/home.png"
                   alt="Home"
@@ -3114,7 +3266,9 @@ export default function Home() {
                 />
                 <figcaption style={{ fontSize: "14px" }}>Home</figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/search.png"
                   alt="Search results"
@@ -3124,7 +3278,9 @@ export default function Home() {
                   Search results
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/detail.png"
                   alt="Food Detail"
@@ -3134,7 +3290,9 @@ export default function Home() {
                   Food Detail
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/fav.png"
                   alt="Favorite"
@@ -3142,7 +3300,9 @@ export default function Home() {
                 />
                 <figcaption style={{ fontSize: "14px" }}>Favorite</figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/map.png"
                   alt="Map (versi awal)"
@@ -3152,7 +3312,9 @@ export default function Home() {
                   Map (versi awal)
                 </figcaption>
               </figure>
-              <figure style={{ margin: "0", width: "100%", maxWidth: "230px" }}>
+              <figure
+                style={{ margin: "0", width: "min(230px, calc(50% - 12px))" }}
+              >
                 <img
                   src="/images/profile.png"
                   alt="Profile (versi awal)"
@@ -3319,7 +3481,7 @@ export default function Home() {
           style={{
             background: "#9A4818",
             color: "#F4F1E8",
-            padding: "72px 24px",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
           }}
         >
           <div
@@ -3331,13 +3493,18 @@ export default function Home() {
               gap: "32px",
             }}
           >
-            <h2 style={{ margin: "0", font: "500 40px var(--serif), serif" }}>
+            <h2
+              style={{
+                margin: "0",
+                font: "500 clamp(28px, 6vw, 40px)/1.25 var(--serif), serif",
+              }}
+            >
               Our team
             </h2>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -3354,7 +3521,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -3371,7 +3538,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -3388,7 +3555,7 @@ export default function Home() {
               </div>
               <div
                 style={{
-                  flex: "1 1 260px",
+                  flex: "1 1 min(260px, 100%)",
                   borderTop: "2px solid #BD8F52",
                   paddingTop: "16px",
                 }}
@@ -3404,7 +3571,6 @@ export default function Home() {
                 <p style={{ margin: "0" }}>UX Analysis Lead</p>
               </div>
             </div>
-           
           </div>
         </section>
       </div>
