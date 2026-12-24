@@ -1,3 +1,5 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { Lato, Newsreader } from "next/font/google";
 
@@ -79,6 +81,29 @@ export default function Home() {
         overflowWrap: "break-word",
       }}
     >
+      <style jsx global>{`
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; }
+        main { width: 100%; min-width: 0; overflow-x: hidden; }
+        main img { display: block; max-width: 100%; height: auto; object-fit: contain; }
+        main figure { min-width: 0; }
+        main table { max-width: 100%; }
+        main nav { width: 100%; }
+        main a { overflow-wrap: anywhere; }
+        #phase3 .phase3-profile-figure { width: 100%; max-width: 190px; margin: 0 auto; }
+        #phase3 .phase3-navigation-figure { width: 100%; max-width: 250px; margin: 0 auto; }
+        #phase3 img { width: 100%; max-width: 100%; max-height: 430px; height: auto; object-fit: contain; }
+        @media (max-width: 640px) {
+          main { font-size: 15px !important; }
+          main nav { gap: 10px !important; padding: 12px !important; font-size: 14px; }
+          main section { padding-left: 16px !important; padding-right: 16px !important; }
+          #phase3 { scroll-margin-top: 12px; }
+          #phase3 table { min-width: 560px; font-size: 13px; }
+          #phase3 .phase3-profile-figure { max-width: 155px; }
+          #phase3 .phase3-navigation-figure { max-width: 210px; }
+        }
+      `}</style>
       <nav
         style={{
           display: "flex",
@@ -93,6 +118,7 @@ export default function Home() {
         <a href="#phase1">Phase 1</a>
         <a href="#ideation">Ideation</a>
         <a href="#prototype">Prototype</a>
+        <a href="#phase3">Phase 3 · Testing</a>
       </nav>
       <div id="phase1">
         <section
@@ -3459,7 +3485,391 @@ export default function Home() {
               This helps students discover, compare, decide and get to healthier
               food in a few taps.
             </p>
-            <p style={{ margin: "0" }}>
+            
+          </div>
+        </section>
+
+        <section
+          id="phase3"
+          style={{
+            background: "#163828",
+            color: "#F4F1E8",
+            padding: "clamp(40px, 8vw, 72px) clamp(16px, 5vw, 24px)",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: "1040px",
+              margin: "0 auto",
+              display: "flex",
+              flexDirection: "column",
+              gap: "32px",
+            }}
+          >
+            <p style={{ margin: 0, color: "#BD8F52", fontWeight: 700 }}>
+              PHASE 3 · UX WORKSHOP: CRITIQUE
+            </p>
+            <h2
+              style={{
+                margin: 0,
+                font: "500 clamp(28px, 6vw, 40px)/1.25 var(--serif), serif",
+              }}
+            >
+              Testing with users and improving the prototype
+            </h2>
+            <p style={{ margin: 0, maxWidth: "760px" }}>
+              We exposed the clickable food discovery prototype to five
+              students from other groups. Their feedback helped us identify
+              areas that needed clearer navigation, more accessible actions
+              and a more consistent visual design.
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "8px",
+                alignItems: "center",
+              }}
+            >
+              {["Prototype", "Test with users", "Collect feedback", "Analyse", "Iterate"].map((item, index) => (
+                <span key={item} style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                  <span style={{ border: "1px solid #BD8F52", padding: "8px 12px" }}>{item}</span>
+                  {index < 4 && <span aria-hidden="true">→</span>}
+                </span>
+              ))}
+            </div>
+
+            <div style={{ borderTop: "1px solid #BD8F52", paddingTop: "24px", display: "flex", flexDirection: "column", gap: "20px" }}>
+              <h3 style={{ margin: 0, font: "italic 500 26px var(--serif), serif" }}>
+                1. Usability Testing
+              </h3>
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Testing objectives</h4>
+              <p style={{ margin: 0, maxWidth: "760px" }}>
+                To understand whether students can explore the prototype,
+                find food information, understand the navigation and use
+                important profile actions. We also wanted to discover visual
+                or interaction problems that the design team might overlook.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Participants (Users)</h4>
+              <p style={{ margin: 0 }}>
+                Five students from other groups were invited to review the
+                clickable prototype and share their thoughts.
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+                  <thead>
+                    <tr>
+                      {["Participant", "Feedback captured", "Main area"].map((x) => (
+                        <th key={x} style={{ borderBottom: "1px solid #BD8F52", padding: "10px 12px 10px 0", verticalAlign: "top" }}>{x}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["01 · Chari", "Yes", "Visual simplicity, Sign Out and additional options"],
+                      ["02 · Hidayatul Aishah (Aina)", "Yes", "Sign Out on the Profile page"],
+                      ["03 · Nur Alya Batrisya", "Yes", "Navigation buttons and a direct Location shortcut"],
+                      ["04 · Azur Hafiz", "Yes", "Profile visual consistency and FAQ / help"],
+                      ["05 · Participant 5", "All aspects were okay", "No specific usability issue identified"],
+                    ].map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) => (
+                          <td key={i} style={{ borderBottom: "1px solid rgba(189,143,82,.45)", padding: "10px 12px 10px 0", verticalAlign: "top" }}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Briefing for test users</h4>
+              <div style={{ background: "#F4F1E8", color: "#1a1a1a", padding: "20px", borderLeft: "3px solid #BD8F52" }}>
+                <p style={{ margin: "0 0 10px", fontWeight: 700 }}>Read before the session</p>
+                <p style={{ margin: 0 }}>
+                  We are developing a food discovery application to help
+                  students find food options and understand basic nutritional
+                  information. We would like you to explore our prototype and
+                  share your honest opinions. There are no right or wrong
+                  answers. We are testing the design, not your ability. Your
+                  feedback will help us improve the experience.
+                </p>
+              </div>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Task sheet · Scenarios</h4>
+              <p style={{ margin: 0, maxWidth: "760px" }}>
+                Imagine that you are a student looking for a meal near campus
+                and want to make an informed food choice.
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "12px" }}>
+                {[
+                  ["01 · Find food", "Explore the application and find a restaurant or food option."],
+                  ["02 · Check information", "Open a food item and review its nutritional information."],
+                  ["03 · Get directions", "Find the location of the restaurant and explore the route options."],
+                  ["04 · Use your profile", "Open the Profile page and identify the available account actions."],
+                ].map(([title, desc]) => (
+                  <div key={title} style={{ border: "1px solid #BD8F52", padding: "16px" }}>
+                    <p style={{ margin: "0 0 8px", fontWeight: 700 }}>{title}</p>
+                    <p style={{ margin: 0, fontSize: "15px" }}>{desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p style={{ margin: 0, fontSize: "14px", color: "#D9D0BC" }}>
+                These scenarios describe the areas being reviewed; they are
+                not interface instructions.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Testing procedure</h4>
+              <ol style={{ margin: 0, paddingLeft: "22px" }}>
+                <li>Introduce the purpose of the application and the testing session.</li>
+                <li>Let each participant explore the clickable prototype and review the task scenarios.</li>
+                <li>Ask participants to share comments about the layout, navigation and available actions.</li>
+                <li>Record their comments and identify recurring usability concerns.</li>
+                <li>Review the findings and use them to guide prototype improvements.</li>
+              </ol>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Screenshots / photos of testing</h4>
+              <p style={{ margin: 0 }}>
+                Add the original session photographs or video stills below.
+                Each image should identify the participant and show the
+                testing activity. The prototype screenshots in the iteration
+                section are design evidence, not substitutes for photographs
+                of the actual sessions.
+              </p>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+                  gap: "16px",
+                  alignItems: "start",
+                }}
+              >
+                <figure style={{ margin: 0, minWidth: 0 }}>
+                  <img
+                    src="/images/participant-01.webp"
+                    alt="Usability testing participant wearing a white shirt and glasses"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }}
+                  />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>
+                    Participant 05 · Overall feedback: everything was okay
+                  </figcaption>
+                </figure>
+                <figure style={{ margin: 0, minWidth: 0 }}>
+                  <img
+                    src="/images/participant-02.webp"
+                    alt="Usability testing session with a participant in a black jacket"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }}
+                  />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>
+                    Testing session · Feedback recorded in interview notes
+                  </figcaption>
+                </figure>
+                <figure style={{ margin: 0, minWidth: 0 }}>
+                  <img
+                    src="/images/participant-03.webp"
+                    alt="Usability testing session with a participant wearing a navy university shirt"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }}
+                  />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>
+                    Testing session · Feedback recorded in interview notes
+                  </figcaption>
+                </figure>
+                <figure style={{ margin: 0, minWidth: 0 }}>
+                  <img
+                    src="/images/participant-04.webp"
+                    alt="Usability testing session with a participant wearing a maroon outfit and black hijab"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }}
+                  />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>
+                    Hidayatul Aishah (Aina) · Interview feedback
+                  </figcaption>
+                </figure>
+                <figure style={{ margin: 0, minWidth: 0 }}>
+                  <img
+                    src="/images/participant-05.webp"
+                    alt="Usability testing session with a participant wearing a beige outfit and black hijab"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "4px" }}
+                  />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>
+                    Nur Alya Batrisya · Interview feedback
+                  </figcaption>
+                </figure>
+              </div>
+              <p style={{ margin: 0, fontSize: "13px", color: "#D9D0BC" }}>
+                Photo captions identify the two female interview participants by the tentative
+                name pairing selected for this portfolio. Please verify the pairing before
+                publishing. The participant in the white shirt and glasses gave no recorded
+                verbal feedback, so no opinion is attributed to them.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Observation notes</h4>
+              <ul style={{ margin: 0, paddingLeft: "22px" }}>
+                <li>Chari felt that the interface was very simple and suggested adding more available options.</li>
+                <li>Aina considered the other parts acceptable and specifically suggested adding Sign Out to Profile.</li>
+                <li>Nur Alya felt that navigation was too simple and suggested additional buttons and a direct Location shortcut.</li>
+                <li>Azur felt that the Profile design did not visually align with the other screens and suggested a question / FAQ feature.</li>
+                <li>The fifth participant felt that all aspects of the prototype were okay and did not identify a specific usability issue.</li>
+              </ul>
+            </div>
+
+            <div style={{ borderTop: "1px solid #BD8F52", paddingTop: "24px", display: "flex", flexDirection: "column", gap: "20px" }}>
+              <h3 style={{ margin: 0, font: "italic 500 26px var(--serif), serif" }}>
+                2. UX Findings &amp; Analysis
+              </h3>
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Key observations and supporting evidence</h4>
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+                  <thead>
+                    <tr>
+                      {["User", "Evidence / feedback", "Usability problem", "UX implication"].map((x) => (
+                        <th key={x} style={{ borderBottom: "1px solid #BD8F52", padding: "10px 12px 10px 0", verticalAlign: "top" }}>{x}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["01 · Chari", "“Very simple, is it?” / “There's no sign of button, right?”", "The interface felt sparse and an important account action was not visible.", "Make important actions easier to discover and provide useful options without overcrowding the screen."],
+                      ["02 · Aina", "“Maybe profile ke boleh tambah sign out.”", "Sign Out was not sufficiently visible on Profile.", "Place account actions clearly on the Profile page."],
+                      ["03 · Nur Alya", "“The navigation is a bit simple.” / suggested a Location shortcut.", "Navigation offered limited visible shortcuts and required extra movement to reach location.", "Provide direct access to location and make navigation actions easier to find."],
+                      ["04 · Azur", "Profile was “not really aligned” and looked “childish”; suggested a question feature.", "Profile visual style was inconsistent; users may also need a help channel.", "Align Profile styling with the rest of the product and make help discoverable."],
+                      ["05 · Participant 5", "“Everything is okay.”", "The participant did not identify a specific usability problem.", "The current experience was generally acceptable to this participant; continue considering the improvement suggestions raised by other users."],
+                    ].map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) => (
+                          <td key={i} style={{ borderBottom: "1px solid rgba(189,143,82,.45)", padding: "10px 12px 10px 0", verticalAlign: "top" }}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Priority and severity</h4>
+              <p style={{ margin: 0, maxWidth: "760px" }}>
+                The priorities below are the design team's qualitative
+                assessment of the feedback, not measured severity scores.
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: "12px" }}>
+                {[
+                  ["High · Profile actions", "Sign Out should be visible and easy to locate."],
+                  ["High · Navigation access", "Location access should be direct and easy to discover."],
+                  ["Medium · Visual consistency", "Profile should follow the visual language of the other screens."],
+                  ["Medium · Additional help", "A FAQ / help entry can support users who need assistance."],
+                  ["Low · More options", "Additional menu options should be useful and should not add unnecessary complexity."],
+                ].map(([title, desc]) => (
+                  <div key={title} style={{ borderTop: "2px solid #BD8F52", paddingTop: "12px" }}>
+                    <p style={{ margin: "0 0 6px", fontWeight: 700 }}>{title}</p>
+                    <p style={{ margin: 0, fontSize: "15px" }}>{desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid #BD8F52", paddingTop: "24px", display: "flex", flexDirection: "column", gap: "20px" }}>
+              <h3 style={{ margin: 0, font: "italic 500 26px var(--serif), serif" }}>
+                3. Prototype Iteration
+              </h3>
+              <p style={{ margin: 0, maxWidth: "760px" }}>
+                We used the feedback to refine the Profile and Navigation
+                experience. The comparisons below show the supplied earlier
+                and revised screens.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Iteration 01 · Profile visual design and account actions</h4>
+              <p style={{ margin: 0 }}>
+                Before: the earlier Profile screen used a bright green panel
+                and did not provide the same visual structure as the other
+                screens. Finding: users asked for a visible Sign Out action
+                and a more consistent, professional Profile design. Design
+                change: reorganise the information into a cleaner profile
+                layout, add Save Changes and Sign Out, and use the shared
+                visual style. After: the revised Profile screen presents
+                personal information in aligned rows and makes both actions
+                visible.
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "18px", alignItems: "start" }}>
+                <figure className="phase3-profile-figure">
+                  <img src="/images/profile.png" alt="Earlier Profile design" style={{ width: "100%", maxWidth: "300px", display: "block", background: "#fff" }} />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>Before · Earlier Profile design</figcaption>
+                </figure>
+                <figure className="phase3-profile-figure">
+                  <img src="/images/profileNew.png" alt="Revised Profile design with Save Changes and Sign Out" style={{ width: "100%", maxWidth: "300px", display: "block", background: "#fff" }} />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>After · Revised Profile design</figcaption>
+                </figure>
+              </div>
+              <p style={{ margin: 0, fontSize: "14px", color: "#D9D0BC" }}>
+                Evidence note: the supplied earlier Profile screenshot also
+                displays a Sign Out button. These images therefore support
+                the visual redesign comparison; use the actual pre-test
+                screenshot if you need to demonstrate that Sign Out was
+                initially absent.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Iteration 02 · Navigation and Location access</h4>
+              <p style={{ margin: 0 }}>
+                Before: the navigation screen focused mainly on the map and
+                route information. Finding: Nur Alya suggested adding more
+                navigation buttons and a direct Location shortcut so users
+                would not need to move between screens to find it. Design
+                change: make the Location control visible near the search
+                area and provide clearer route actions. After: the revised
+                navigation concept gives users a more direct way to access
+                location and review route information.
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "18px", alignItems: "start" }}>
+                <figure className="phase3-navigation-figure">
+                  <img src="/images/map.png" alt="Navigation screen with map and location control" style={{ width: "100%", display: "block", background: "#fff" }} />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>After · Navigation with Location access</figcaption>
+                </figure>
+                <figure className="phase3-navigation-figure">
+                  <img src="/images/HCI NAVG 1.png" alt="Food detail and navigation prototype screens" style={{ width: "100%", display: "block", background: "#fff" }} />
+                  <figcaption style={{ fontSize: "14px", marginTop: "8px" }}>Revised food detail and navigation screens</figcaption>
+                </figure>
+              </div>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Additional improvements</h4>
+              <ul style={{ margin: 0, paddingLeft: "22px" }}>
+                <li>Additional navigation options: make frequently used actions easier to discover while keeping the interface simple.</li>
+                <li>FAQ / Help: provide a clear place where users can find answers or ask questions.</li>
+                <li>Profile consistency: use consistent typography, spacing, alignment and button styling across screens.</li>
+              </ul>
+              <p style={{ margin: 0, fontSize: "14px", color: "#D9D0BC" }}>
+                Keep the FAQ and additional menu items in this section only if
+                they are present in the current revised prototype. Add their
+                screenshots to make the implementation verifiable.
+              </p>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Design principles applied</h4>
+              <ul style={{ margin: 0, paddingLeft: "22px" }}>
+                <li><strong>Consistency and standards:</strong> align the Profile layout, typography, spacing and controls with the rest of the application.</li>
+                <li><strong>Visibility of system actions:</strong> make Sign Out and Location easier to notice.</li>
+                <li><strong>Recognition rather than recall:</strong> provide direct shortcuts so users do not have to remember where to find important actions.</li>
+                <li><strong>Aesthetic and minimalist design:</strong> add useful options while avoiding unnecessary visual clutter.</li>
+              </ul>
+
+              <h4 style={{ margin: 0, fontSize: "18px" }}>Reflection · What did we learn?</h4>
+              <p style={{ margin: 0, maxWidth: "800px" }}>
+                The testing showed that a prototype can look simple and
+                understandable to its designers but still leave important
+                actions difficult to discover for first-time users. Feedback
+                about Sign Out and Location reminded us to prioritise clear
+                access to frequently used actions. The Profile comments also
+                showed that visual consistency affects how professional and
+                trustworthy the application feels. We learned to treat user
+                feedback as evidence for iteration rather than relying only
+                on our own design assumptions.
+              </p>
+              <div style={{ border: "1px solid #BD8F52", padding: "18px" }}>
+                <p style={{ margin: "0 0 6px", fontWeight: 700 }}>Phase 3 endpoint</p>
+                <p style={{ margin: 0 }}>
+                  A revised prototype informed by feedback from five users,
+                  with documented observations and design changes. The fifth
+                  participant's lack of recorded feedback is kept transparent
+                  in the findings.
+                </p>
+              </div>
+              <p style={{ margin: "0" }}>
               <a
                 href="https://www.figma.com/design/lwEsxBOaAlUqYWrY6CbDEj/ui-ux-HCI?node-id=0-1&amp;t=kfydW1GvKfMxOqB6-1"
                 target="_blank"
@@ -3475,8 +3885,10 @@ export default function Home() {
                 Try the Figma prototype
               </a>
             </p>
+            </div>
           </div>
         </section>
+
         <section
           style={{
             background: "#9A4818",
